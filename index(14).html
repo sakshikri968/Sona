@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
+<!-- title neutral, og: tags nahi: link bhejne par preview me kuch khaas na dikhe -->
+<title>✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cf"></canvas>
+<audio id="song" src="song.mp3" preload="auto"></audio>
+<main>
+
+<!-- 1. INCOMING CALL -->
+<section class="screen sp on fx0" id="s0"><div class="card" id="callCard">
+  <p class="small" id="callSt" style="color:#bcd">Incoming call...</p>
+  <div class="avatar">💑</div>
+  <h2>My Husband ❤️</h2>
+  <span class="pill" id="days">⏳ Birthday countdown</span>
+  <div class="callBtns" id="callBtns"><button class="cb red" id="dec">📵</button><button class="cb green" id="acc">📞</button></div>
+  <div class="subs" id="subs"></div>
+  <button class="btn next" data-go="1">Hang up 💖</button>
+</div></section>
+
+<!-- 2. CHAT -->
+<section class="screen sc" id="s1"><div class="card">
+  <div class="chead"><span style="font-size:1.6rem">💑</span><div>My Husband ❤️<small id="online">online</small></div></div>
+  <div class="chat" id="chat"></div>
+  <div class="quick hide" id="quick">
+    <button class="chip" data-m="Awww, I love you 🥰">Awww 🥰</button>
+    <button class="chip" data-m="Okay, but where is my real gift? 😂">Where is my gift? 😂</button>
+  </div>
+  <button class="btn next" data-go="2">Continue</button>
+</div></section>
+
+<!-- 3. SCRATCH CARD -->
+<section class="screen sx" id="s2"><div class="card">
+  <div style="font-size:3rem">🎟️</div>
+  <h2>Your Birthday Coupon</h2>
+  <p class="small">Scratch the gold card with your finger</p>
+  <div class="coupon">
+    <div class="prize"><b>ADMIT ONE BIRTHDAY QUEEN</b><span>1 candlelight dinner + 1 super long hug + 1 wish of your choice</span><small>No refund. No returns. Valid forever. 💝</small></div>
+    <canvas id="scr"></canvas>
+  </div>
+  <button class="btn next" data-go="3">Next</button>
+</div></section>
+
+<!-- 4. LUCKY WHEEL -->
+<section class="screen sw" id="s3"><div class="card">
+  <h2>Adventure Wheel</h2>
+  <p class="small">Spin it and win our next adventure</p>
+  <div class="wrap"><div class="ptr">🔻</div><div class="wheel" id="wheel"></div><div class="hub"></div></div>
+  <button class="btn" id="spin">SPIN 🎡</button>
+  <p id="won" style="min-height:52px;font-weight:600"></p>
+  <button class="btn next" data-go="4">Next</button>
+</div></section>
+
+<!-- 5. FINAL PRANK -->
+<section class="screen sf" id="s4"><div class="card">
+  <div class="emo" id="e5">🤔</div>
+  <div id="ask" style="display:contents">
+    <h2 class="c1">Last question, I promise</h2>
+    <p class="c3">Is this the best surprise ever?</p>
+    <div class="row"><button class="btn" id="yes">Yes</button><button class="btn" id="no">No</button></div>
+  </div>
+  <div id="win" class="hide">
+    <h1 class="cw">Advance Happy Birthday, my love! 🎉</h1>
+    <p class="c1" style="margin-top:10px">I love you so much, meri pyari patni ji 💖<br>See you on 22 December. Get ready for the real party 🎂</p>
+    <div class="reply">
+      <p class="small c3">Send me a reply 💌</p>
+      <div class="opts">
+        <button class="opt" data-msg="Thank you, my love. This is the best surprise ever 💕">Best surprise 💕</button>
+        <button class="opt" data-msg="I love you too, now where is my gift? 😂">Where is my gift? 😂</button>
+      </div>
+      <textarea id="msg" rows="2" maxlength="300" placeholder="Or write your own reply..."></textarea>
+      <button class="btn" id="send">Send reply 💌</button>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<script>
+const PHONE='';           // apna number country code ke sath, jaise '919876543210'
+const song=document.getElementById('song'),S=[...document.querySelectorAll('.screen')],$=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));let cur=0;
+const unlock=i=>S[i].querySelector('.next').classList.add('show');
+
+/* countdown to 22 Dec */
+(function(){const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let b=new Date(n.getFullYear(),11,22);
+  if(b<t0)b=new Date(n.getFullYear()+1,11,22);const d=Math.round((b-t0)/864e5);
+  $('days').textContent=d===0?'🎂 It is today!':'⏳ Only '+d+' day'+(d>1?'s':'')+' to go'})();
+
+/* page change (har screen ka alag effect) */
+const ENTER=[null,chatStart,scratchInit,null,null];
+function go(n){const o=S[cur],u=S[n];u.classList.add('on','fx'+n);o.classList.add('out');setTimeout(()=>o.classList.remove('on','out'),900);cur=n;if(ENTER[n])setTimeout(ENTER[n],700)}
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+/* 1: call */
+$('dec').onclick=function(){this.classList.remove('shake');this.style.transform='rotate(25deg)';setTimeout(()=>this.style.transform='',300);$('callSt').textContent='You cannot decline a birthday call 😂'};
+$('acc').onclick=async()=>{song.play().catch(()=>{});$('callBtns').classList.add('hide');$('callCard').classList.add('calling');
+  let s=0;const tm=setInterval(()=>{s++;$('callSt').textContent='Connected 00:'+String(s).padStart(2,'0')},1000);$('callSt').textContent='Connected 00:00';
+  const L=['Hello, birthday girl! 🎉','Yes yes, I know it is not the 22nd yet.','But I could not keep this secret any longer.','So here it is, in advance: Happy Birthday, my love! 💖'],C=['c1','c3','c2','c1'];
+  for(let i=0;i<L.length;i++){await wait(900);const p=document.createElement('p');p.className='fade '+C[i];p.textContent=L[i];$('subs').appendChild(p);await wait(1500)}
+  clearInterval(tm);unlock(0)};
+
+/* 2: chat */
+let chatDone=false;
+function bub(t,w){const d=document.createElement('div');d.className='b '+w;d.textContent=t;$('chat').appendChild(d);d.scrollIntoView({block:'end'});return d}
+async function chatStart(){if(chatDone)return;chatDone=true;
+  const M=['Are you sitting down? Good. Big news. 😎','You are officially one year older. 🎂','I checked everywhere for wrinkles. Found zero. Science is confused.','I wanted to buy you the perfect gift, then I realised I already have you. Best budget plan ever 😂','Okay, jokes aside...','Your smile is my favorite place to fall in love, again and again. 💕','And your happiness matters more to me than anything in this world.'];
+  for(const m of M){$('online').textContent='typing...';const t=bub('...','me');t.classList.add('typing');await wait(1100);t.remove();bub(m,'me');$('online').textContent='online';await wait(700)}
+  $('quick').classList.remove('hide')}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=async()=>{$('quick').classList.add('hide');bub(c.dataset.m,'her');await wait(1000);bub('Coming on the 22nd, be ready! 🎁','me');await wait(600);unlock(1)});
+
+/* 3: scratch */
+let scInit=false;
+function scratchInit(){if(scInit)return;scInit=true;const cv=$('scr'),b=cv.parentElement;cv.width=b.clientWidth;cv.height=b.clientHeight;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,cv.width,cv.height);g.addColorStop(0,'#c9a227');g.addColorStop(.5,'#f5e6a8');g.addColorStop(1,'#b8860b');c.fillStyle=g;c.fillRect(0,0,cv.width,cv.height);
+  c.fillStyle='#7a5c00';c.font='bold 18px sans-serif';c.textAlign='center';c.fillText('✨ SCRATCH HERE ✨',cv.width/2,cv.height/2+6);
+  let down=false,n=0,done=false;
+  const sc=e=>{if(!down||done)return;const r=cv.getBoundingClientRect();c.globalCompositeOperation='destination-out';c.beginPath();c.arc(e.clientX-r.left,e.clientY-r.top,20,0,7);c.fill();
+    if(++n%10===0){const d=c.getImageData(0,0,cv.width,cv.height).data;let k=0,t=0;for(let i=3;i<d.length;i+=160){t++;if(d[i]===0)k++}
+      if(k/t>.5){done=true;cv.style.transition='opacity .8s';cv.style.opacity=0;burst(90);unlock(2)}}};
+  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);sc(e)};cv.onpointermove=sc;cv.onpointerup=()=>down=false}
+
+/* 4: wheel */
+const W=[['🏖️','a sunset beach trip'],['🏔️','a cozy mountain getaway'],['🚗','a midnight long drive'],['🕯️','a candlelight dinner'],['🎬','a movie night with unlimited snacks'],['✈️','a surprise holiday']],
+  COL=['#ff4f9a','#ffb36b','#22d38a','#1fb6ff','#c3b1ff','#ffd166'];
+$('wheel').style.background='conic-gradient('+COL.map((c,i)=>c+' '+i*60+'deg '+(i+1)*60+'deg').join(',')+')';
+W.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w[0];s.style.transform='rotate('+(i*60+30)+'deg) translateY(-82px)';$('wheel').appendChild(s)});
+let spun=false;
+$('spin').onclick=()=>{if(spun)return;spun=true;$('spin').classList.add('hide');const i=Math.floor(Math.random()*6);
+  $('wheel').style.transform='rotate('+(360*5-(i*60+30))+'deg)';
+  setTimeout(()=>{$('won').textContent='You won '+W[i][1]+'! Booked, no refunds 😜';burst(100);unlock(3)},4400)};
+
+/* 5: prank button */
+const no=$('no'),yes=$('yes'),NT=['No','Nope 😜','Try again!','Too slow!','Pakad ke dikha 😎','Arre arre!','Not today 🙈','Haha, no way'];let dg=0,base=null;
+function dodge(e){e.preventDefault();e.stopPropagation();if(!base){no.style.transform='none';base=no.getBoundingClientRect()}
+  const x=12+Math.random()*(innerWidth-base.width-24),y=12+Math.random()*(innerHeight-base.height-24);
+  no.style.transform='translate('+(x-base.left)+'px,'+(y-base.top)+'px)';no.textContent=NT[++dg%NT.length];yes.style.transform='scale('+Math.min(1+dg*.05,1.3)+')'}
+['pointerenter','pointerdown','touchstart','click'].forEach(t=>no.addEventListener(t,dodge,{passive:false}));
+yes.onclick=()=>{$('ask').classList.add('hide');no.classList.add('hide');$('win').classList.remove('hide');$('win').style.animation='zoom 1s ease both';$('e5').textContent='💖';burst(160)};
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>$('msg').value=b.dataset.msg);
+$('send').onclick=()=>{const t=$('msg').value.trim()||'I love you too 💕';location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(t)};
+
+/* song: back / page chhodte hi band, dobara shuru nahi */
+let was=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){was=!song.paused;song.pause()}else if(was&&!song.ended){song.play().catch(()=>{});was=false}});
+addEventListener('pagehide',()=>{was=false;song.pause();song.currentTime=0});
+
+/* confetti */
+const cv=$('cf'),cx=cv.getContext('2d');let ps=[];
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+function burst(n){const c=['#ff4f9a','#ffd166','#7df3ff','#9dffb0','#c3b1ff','#ff8a3d'],e=!ps.length;
+  for(let i=0;i<n;i++)ps.push({x:innerWidth/2,y:innerHeight*.5,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,w:6+Math.random()*6,h:8+Math.random()*8,r:0,vr:(Math.random()-.5)*.4,c:c[i%6],l:0});
+  if(e)tick()}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach(q=>{q.vy+=.28;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.l++;cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.fillStyle=q.c;cx.fillRect(-q.w/2,-q.h/2,q.w,q.h);cx.restore()});
+  ps=ps.filter(q=>q.y<cv.height+30&&q.l<260);ps.length?requestAnimationFrame(tick):cx.clearRect(0,0,cv.width,cv.height)}
+</script>
+</body>
+</html>

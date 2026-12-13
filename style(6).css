@@ -1,0 +1,96 @@
+/* Advance Birthday - 5 apps style.css */
+:root{color-scheme:light only;--fh:'Playfair Display',Georgia,serif;--fb:'Poppins','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:var(--fb);color:#fff;text-align:center;overflow:hidden;-webkit-text-size-adjust:100%;background:#12082b}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+main{height:100%}
+
+/* screens + 5 page-change effects */
+.screen{position:fixed;inset:0;display:none;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px))}
+.screen.on{display:flex;z-index:2}
+.screen.out{z-index:1;animation:outFx .9s ease forwards}
+@keyframes outFx{to{opacity:0;transform:scale(.92)}}
+.screen.on.fx0{animation:zoom 1s ease both}
+.screen.on.fx1{animation:circle 1.1s ease-in-out both}
+.screen.on.fx2{animation:flip 1s ease both}
+.screen.on.fx3{animation:curtain 1s ease both}
+.screen.on.fx4{animation:spin 1.1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes zoom{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes circle{from{clip-path:circle(0% at 50% 100%)}to{clip-path:circle(150% at 50% 100%)}}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-90deg)}to{opacity:1;transform:perspective(900px) rotateY(0)}}
+@keyframes curtain{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes spin{from{opacity:0;transform:rotate(-120deg) scale(.2)}to{opacity:1;transform:none}}
+
+.card{width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 18px}
+h1,h2{margin:0;line-height:1.25}h1{font-size:2rem}h2{font-size:1.6rem}
+p{margin:0;font-size:1.05rem;line-height:1.6;font-weight:500}.small{font-size:.9rem}
+.btn{font:600 1.02rem var(--fb);color:#fff;border:0;border-radius:50px;padding:12px 32px;cursor:pointer;background:linear-gradient(90deg,#ff4f9a,#ff8a3d);box-shadow:0 0 20px rgba(255,110,170,.6)}
+.btn:active{transform:scale(.95)}
+.next{opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity 1s,transform 1s}
+.next.show{opacity:1;pointer-events:auto;transform:none;animation:pulse 2s ease-in-out 1s infinite}
+@keyframes pulse{50%{filter:brightness(1.25)}}
+.hide{display:none!important}
+.pill{display:inline-block;padding:6px 16px;border-radius:30px;font-weight:600;font-size:.9rem;background:linear-gradient(90deg,#ff4f9a,#ff8a3d)}
+.c1{color:#ffd166;text-shadow:0 0 6px rgba(255,209,102,.8),0 0 18px rgba(255,209,102,.7)}
+.c2{color:#ff8fb8;text-shadow:0 0 6px rgba(255,143,184,.8),0 0 18px rgba(255,143,184,.7)}
+.c3{color:#7df3ff;text-shadow:0 0 6px rgba(125,243,255,.8),0 0 18px rgba(125,243,255,.7)}
+.cw{color:#fff;text-shadow:0 0 6px rgba(110,0,90,.7),0 0 18px rgba(255,255,255,.95)}
+.fade{opacity:0;animation:up .8s ease forwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* 1. PHONE CALL */
+.sp{background:radial-gradient(circle at 50% 20%,#27407a,#0a0f24 70%)}
+.avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#ff4f9a,#ffb36b);display:flex;align-items:center;justify-content:center;font-size:3.6rem;animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,120,170,.7)}100%{box-shadow:0 0 0 34px rgba(255,120,170,0)}}
+.calling .avatar{animation:none}
+.callBtns{display:flex;gap:70px;margin-top:20px}
+.cb{width:70px;height:70px;border-radius:50%;border:0;font-size:1.8rem;cursor:pointer}
+.red{background:#ff3b30;box-shadow:0 0 18px #ff3b30}.green{background:#34c759;box-shadow:0 0 18px #34c759;animation:pulse 1.2s infinite}
+.subs{display:flex;flex-direction:column;gap:10px;min-height:120px}
+
+/* 2. CHAT */
+.sc{background:#d9d2c8}
+.sc .card{padding:0;background:#e5ddd5 repeating-linear-gradient(45deg,rgba(0,0,0,.025) 0 6px,transparent 6px 12px);border-radius:20px;overflow:hidden;color:#1d1d1d;min-height:min(560px,100%);gap:0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.chead{width:100%;background:#075e54;color:#fff;padding:12px 16px;text-align:left;font-weight:600;display:flex;gap:10px;align-items:center}
+.chead small{display:block;font-weight:500;opacity:.8;font-size:.72rem}
+.chat{width:100%;flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.b{max-width:82%;padding:9px 12px;border-radius:12px;font-size:.95rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.15);animation:up .4s ease both}
+.b.me{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.b.her{background:#dcf8c6;align-self:flex-end;border-top-right-radius:2px}
+.typing{letter-spacing:3px;font-weight:700;color:#777}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;width:100%;background:#f0f0f0}
+.chip{font:600 .85rem var(--fb);border:1px solid #075e54;color:#075e54;background:#fff;border-radius:30px;padding:8px 14px;cursor:pointer}
+.sc .btn{margin:10px 0 16px}
+
+/* 3. SCRATCH */
+.sx{background:radial-gradient(circle,#6b0f2e,#2a0614)}
+.sx h2{color:#ffd166;text-shadow:0 0 14px rgba(255,209,102,.8);font-family:var(--fh)}
+.sx p{color:#ffe9b8}
+.coupon{position:relative;width:100%;height:170px;border-radius:16px;overflow:hidden;border:3px dashed #ffd166;background:#fff6d6}
+.prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;color:#6b0f2e;font-weight:600;font-size:.95rem}
+.prize b{font-family:var(--fh);font-size:1.15rem}
+#scr{position:absolute;inset:0;touch-action:none;cursor:pointer}
+
+/* 4. WHEEL */
+.sw{background:linear-gradient(160deg,#0b1d4a,#3a0f6b)}
+.sw h2{color:#7df3ff;text-shadow:0 0 14px rgba(125,243,255,.8)}
+.wrap{position:relative;width:250px;height:260px}
+.ptr{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:2rem;z-index:3;filter:drop-shadow(0 0 8px #ffd166)}
+.wheel{position:absolute;top:18px;left:5px;width:240px;height:240px;border-radius:50%;border:6px solid #ffd166;box-shadow:0 0 28px rgba(255,209,102,.8);transition:transform 4.2s cubic-bezier(.15,.7,.1,1)}
+.wheel span{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;font-size:1.9rem;line-height:40px}
+.hub{position:absolute;top:118px;left:105px;width:40px;height:40px;border-radius:50%;background:#ffd166;z-index:2;box-shadow:0 0 12px #ffd166}
+
+/* 5. FINAL */
+.sf{background:linear-gradient(160deg,#ff7a59,#ff3d81 50%,#6a2cff)}
+.sf .card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);border-radius:28px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sf h1,.sf h2{font-family:var(--fh);text-shadow:0 0 14px rgba(255,255,255,.7)}
+.emo{font-size:3.4rem;line-height:1;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+.row{display:flex;align-items:center;justify-content:center;gap:24px;min-height:74px}
+#yes{background:linear-gradient(90deg,#22d38a,#1fb6ff);box-shadow:0 0 22px rgba(60,230,170,.9);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#no{background:linear-gradient(90deg,#6b5bff,#2bc6ff);box-shadow:0 0 20px rgba(90,170,255,.9);transition:transform .18s ease-out;position:relative;z-index:10}
+.reply{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.opt{font:600 .85rem var(--fb);color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);border-radius:30px;padding:8px 14px;cursor:pointer}
+#msg{width:100%;font:16px var(--fb);color:#2a0f3a;background:rgba(255,255,255,.95);border:2px solid #ff8fb8;border-radius:16px;padding:12px 14px;resize:none;outline:none}
